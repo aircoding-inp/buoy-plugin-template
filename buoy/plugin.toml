@@ -1,0 +1,76 @@
+# What the host has to know before it starts the plugin.
+id = "collect"                       # a to z, 0 to 9, - and _, at most 40
+name = "收集助手"
+version = "0.1.0"
+interface = "0.3"                    # the lowest version with all it uses, such as "0.3.1"
+# author = "名字"                    # 0.3.9, as are the next three: what the player reads before it comes in
+# home = "https://…"
+# about = "一句话说清它做什么"       # at most 60 characters
+# tags = ["collect"]                 # 0.3.9: one or two, by which the player finds it: collect, fight, puzzle, build, timer, count, tool
+#                                    # A picture cover.jpg, .png or .webp beside this file stands for it in the plaza: 21 to 9, such as 1050 x 450
+
+needs = ["position@1", "places@1"]   # these can be read; started once each has a publisher (its fact may come later) or was kept
+uses = ["taken@1"]                   # these too can be read, but the plugin does not wait for them
+gives = []                           # only these can be published. One of the plugin's own needs no word in names.md: `<id>.<name>@1`, such as "collect.route@1"
+awake-on = ["*:walking", "*:map"]    # `game:screen`; without this line: whenever the game is in front
+                                     # `needs` and `awake-on` also decide in which games there is a use for the plugin
+
+[[key]]
+id = "collect"
+name = "标为已收集"
+default = "Alt+C"                    # Ctrl, Alt, Shift and one of A to Z, 0 to 9, F1 to F24, Num0 to Num9, Home, Left …
+                                     # while the plugin is awake the game does not get it; Alt+Shift+C is another key
+# with = "taken@1"                   # only while this fact is there, one of `needs` or `uses`: without it the game gets the key and the player
+#                                    # is not shown it. A setting and a panel can have this too (0.3.8)
+
+[[setting]]
+id = "hint"
+name = "走法提示"
+default = true                       # or a number or a text; the plugin gets it as text: "true"
+# choices = [["short", "短"], ["long", "长"]]   # only these; the plugin gets the first of each pair, as `default` names it, the player reads the second
+
+# The parts below are switched off here. Any plugin may have the first three.
+#
+# [[panel]]                          # 0.3.4: what the player reads where he sets up the panel with this id; a setting with the same id stands beside it
+# id = "photo"
+# name = "照片"
+#
+# [[screen]]                         # open while all its looks match; checked a few times a second, all screens from one picture
+# game = "silver"                    # left out in the game's own plugin
+# id = "bag"                         # called `silver:bag`; it can be described several times, also by several plugins: one match is enough
+# looks = [{ at = ["top-right", -0.09, 0.04, 0.06, 0.06], file = "looks/bag.png", score = 0.8 }]
+#                                    # score: 0.3 to 1; `buoy-dev run` lists what the screen reached while open and while closed
+#                                    # `file` shows exactly what is at `at`, in any size; it lies in the plugin's folder
+#                                    # compared are 24 x 24 grey cells, brightness and contrast aside. Take small pieces of the game's
+#                                    # interface that are on every page of that screen, nowhere else, and let nothing shine through
+#
+# [[data]]                           # fetched by the host once the player agrees; stays on this PC until `from` is another, as with a new version
+# id = "map"
+# name = "地图"                      # what the player is asked about
+# from = ["https://…", "https://…"]  # one address or several that have the same: if one fails, the next is tried
+# list = "files.txt"                 # a line for each file: its name, a tab, its address below `from`, and after another tab `post` if the server
+#                                    # wants that, and after one more the JSON that is sent along (0.3.1). The plugin can have these and no others.
+#                                    # The list lies in the plugin's folder. Only the plugins of the program's own shop may also make it with `store.set` or have
+#                                    # it fetched from `from`: a plugin sees the screen, and with such a list it could send what it saw as an address
+# whole = true                       # nothing works without it: the player is asked at once, and the plugin starts when all of it is there, as do
+#                                    # those that need its facts. If the plugin makes the list, it starts without them, and all on it are fetched at once
+# live = true                        # 0.3.1: its author changes it in place. Asked for again once a day and when the player wants it; if it differs,
+#                                    # the plugin begins anew with it. The list has to lie in the plugin's folder
+# when = ["hint", "long"]            # 0.3.1: only while that setting has that value, so the player can choose between sources; with another choice
+#                                    # the plugin begins anew
+#
+# [[screen]]
+# game = "silver"
+# id = "found"
+# fact = "position@1"                # 0.3.1, instead of `looks`: open while this fact, one of `gives`, is there
+#
+# Only a game's plugin has this one.
+#
+# [game]
+# id = "silver"
+# window = { class = "UnrealWindow", title = ["白银之城", "SilverPalace"] }   # the whole title; spaces and case do not count
+#                                                                              # apps = ["com.example.game"]: its packages on a phone (0.3.6)
+# inset = 0.15                       # 0.3.7: on a phone the game's interface keeps away from the left and right edge, because of the camera there, as
+#                                    # far as this at most, a part of the height. The host finds out how far by the looks; from then on every area
+#                                    # that begins at a left or right corner lies so much further in
+# skin = "skin.toml"                 # how all drawings look in this game: the lines that differ from interface/skin.toml
