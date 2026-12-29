@@ -1,6 +1,6 @@
 # What the host has to know before it starts the plugin.
 id = "collect"                       # a to z, 0 to 9, - and _, at most 40
-name = "收集助手"
+name = "全收集指引"
 version = "0.1.0"
 interface = "0.3"                    # the lowest version with all it uses, such as "0.3.1"
 # author = "名字"                    # 0.3.9, as are the next three: what the player reads before it comes in
