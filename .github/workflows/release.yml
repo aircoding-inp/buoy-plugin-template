@@ -21,7 +21,7 @@ jobs:
         run: |
           rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
           rustup default stable
-          curl -sSfL --retry 3 -o buoy-dev.exe https://github.com/aircoding-inp/buoy/releases/download/v0.3.1/buoy-dev.exe
+          curl -sSfL --retry 3 -o buoy-dev.exe https://github.com/aircoding-inp/buoy/releases/download/v0.3.4/buoy-dev.exe
       - name: 编译、检查、打包
         run: ./buoy-dev.exe zip . ${TAG:+--tag "$TAG"}
       - uses: actions/upload-artifact@v7
